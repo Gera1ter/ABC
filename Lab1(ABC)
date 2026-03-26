@@ -1,0 +1,37 @@
+#include <iostream>
+#include <string>
+#include <clocale>
+using namespace std;
+
+int main() {
+    setlocale(LC_ALL, "Russian");
+
+    string bin;
+    cout << "Введите двоичное число: ";
+    cin >> bin;
+
+    // Перевод в десятичную систему
+    int decimal = 0;
+    for (int i = 0; i < bin.length(); i++) {
+        decimal = decimal * 2 + (bin[i] - '0');
+    }
+
+    // Перевод в шестнадцатеричную систему
+    string hex = "";
+    while (decimal > 0) {
+        int r = decimal % 16;
+
+        if (r < 10)
+            hex = char('0' + r) + hex;
+        else
+            hex = char('A' + r - 10) + hex;
+
+        decimal = decimal / 16;
+    }
+
+    if (hex == "") hex = "0";
+
+    cout << "Шестнадцатеричное число: " << hex << endl;
+
+    return 0;
+}
