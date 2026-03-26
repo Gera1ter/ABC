@@ -1,0 +1,33 @@
+#include <iostream>
+using namespace std;
+
+// Перевод hex → float
+float hexToFloat(unsigned int x) {
+    return *(float*)&x;
+}
+
+// Перевод float → hex
+unsigned int floatToHex(float x) {
+    return *(unsigned int*)&x;
+}
+
+int main() {
+    unsigned int a_hex = 0x7ED00000;
+    unsigned int b_hex = 0x7D800000;
+
+    float a = hexToFloat(a_hex);
+    float b = hexToFloat(b_hex);
+
+    float sum = a + b;
+
+    unsigned int result_hex = floatToHex(sum);
+
+    cout << "A = " << a << endl;
+    cout << "B = " << b << endl;
+    cout << "Сумма = " << sum << endl;
+
+    cout << "Результат в hex: 0x" 
+         << hex << uppercase << result_hex << endl;
+
+    return 0;
+}
